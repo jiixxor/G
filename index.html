@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gift For G 🎄</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(#0b1d3a, #102b5c);
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+  
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 5px 0;
+      z-index: 10;
+    }
+
+    .bulb {
+      width: 15px;
+      height: 15px;
+      border-radius: 100%;
+      animation: blink 1s infinite alternate;
+    }
+
+    .red { background: red; animation-delay: 0s; }
+    .yellow { background: gold; animation-delay: .5s; }
+
+    @keyframes blink {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+  
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(90vh); }
+    }
+
+   
+    .container {
+      position: relative;
+      top: 120px;
+      z-index: 2;
+    }
+
+    .photo {
+      width: 200px;
+      margin-bottom: 20px;
+    }
+
+    .gift {
+      width: 150px;
+      height: 120px;
+      background: crimson;
+      margin: auto;
+      position: relative;
+      cursor: pointer;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .lid {
+      width: 160px;
+      height: 40px;
+      background: darkred;
+      position: absolute;
+      top: -40px;
+      left: -5px;
+      border-radius: 10px;
+      transform-origin: bottom center;
+      transition: transform 0.8s ease;
+    }
+
+    .gift.open .lid {
+      transform: rotateX(160deg);
+    }
+
+    .gift::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 150px;
+      background: gold;
+      left: 65px;
+      top: 0;
+    }
+
+    .gift::after {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 20px;
+      background: gold;
+      top: 65px;
+      left: 0;
+    }
+
+    .card {
+      display: none;
+      background: white;
+      color: #333;
+      padding: 20px;
+      width: 260px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,.5);
+    }
+
+    @media (max-width: 600px) {
+      .photo { width: 150px; }
+      .gift { width: 120px; height: 100px; }
+      .lid { width: 130px; }
+      .card { width: 90%; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lights">
+    <div class="bulb red"></div>
+    <div class="bulb yellow"></div>
+    <div class="bulb red"></div>
+    <div class="bulb yellow"></div>
+    <div class="bulb red"></div>
+    <div class="bulb yellow"></div>
+    <div class="bulb red"></div>
+    <div class="bulb yellow"></div>
+  </div>
+
+  
+  <div class="container">
+    <img src="xmas.jpg" alt="photo" class="photo" />
+
+    <div class="gift" id="gift" onclick="openCard()">
+      <div class="lid"></div>
+    </div>
+
+    <div class="card" id="card">
+      <h2>🎄 MERRY CHRISTMAS 🎄</h2>
+      <p>ขอให้สมหวังทุกอย่าง มีความสุขมักๆ ยิ้มเยอะๆ<br>Enjoy ur life na Goodluck Kub</p>
+    </div>
+  </div>
+
+  <script>
+    function openCard() {
+      document.getElementById('gift').classList.add('open');
+      document.getElementById('card').style.display = 'block';
+    }
+
+    function createSnow() {
+      const snow = document.createElement('div');
+      snow.className = 'snow';
+      snow.innerHTML = '❄';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = (3 + Math.random() * 5) + 's';
+      snow.style.fontSize = (10 + Math.random() * 20) + 'px';
+      document.body.appendChild(snow);
+
+      setTimeout(() => snow.remove(), 8000);
+    }
+
+    setInterval(createSnow, 200);
+  </script>
+
+</body>
+</html>
